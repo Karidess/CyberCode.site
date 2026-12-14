@@ -1,0 +1,90 @@
+@import url("base.css");
+@import url("header.css");
+@import url("footer.css");
+@import url("main.css");
+@import url("lessons.css");
+@import url("trainers.css");
+@import url("contact.css");
+@import url("lessons-item.css");
+@import url("interactive.css");
+@import url("modal.css");
+@import url("items.css");
+@import url("note.css");
+@import url("question.css");
+@import url("mobile.css");
+
+
+:root {
+    /* Основные цвета фона */
+    --bg-main: #050810;
+    --bg-panel: rgba(11, 8, 26, 0.5);
+    --color-white: rgba(41, 34, 80, 0.623);
+    
+    /* Акцентные цвета #c45959; */
+    --accent-purple: #6055f7;
+    --accent-purple-hover: #6433ea;
+    --accent-purple-light: #bbb4fe;
+    --accent-purple-light-2: #7d71eb;
+    --accent-purple-light-3: #9f94ff;
+    --accent-green: #d35454;
+    --accent-green-light: #ff8e8e;
+
+    /* Цвета текста */
+    --text-main: #ffffff;
+    --text-main-2: #bcc0df;
+    --text-muted: #a0a0b0;
+
+    /* Границы и радиусы */
+    --border-color: rgba(255, 255, 255, 0.15);
+    --border-dark: rgba(22, 18, 39, 0.8);
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --shadow-purple-glow: rgba(168, 85, 247, 0.2);
+
+
+    --lesson-item-bg: rgba(0, 0, 0, 0.4);
+    --lesson-item-bg-hover: rgba(35, 35, 36, 0.4);
+    --lesson-item-border: rgba(255, 255, 255, 0.05);
+    --lesson-item-border-hover: rgba(255, 255, 255, 0.05);
+
+    --time-bg: rgba(255, 255, 255, 0.05);
+}
+
+
+/* --- 3. ШРИФТЫ --- */
+@font-face {
+    font-family: 'Geologica';
+    src: url('/assets/fonts/Geologica/Geologica-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Geologica';
+    src: url('/assets/fonts/Geologica/Geologica-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Geologica';
+    src: url('/assets/fonts/Geologica/Geologica-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: swap;
+}
+
+
+body {
+    background-color: var(--bg-main); 
+    color: var(--text-main);          
+    font-family: 'Geologica', sans-serif;
+    overflow-x: hidden;
+}
+
+html { scroll-behavior: smooth;}
+
+#matrix-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.5;
+}

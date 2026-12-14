@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажёры</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body data-page="trainers">
+
+    <canvas id="matrix-bg"></canvas>
+    <div id="header"></div>
+
+    <main class="main-content" style="padding-top: 140px;">
+
+        <div class="glass-panel" style="margin: 0 auto;">
+
+            <!-- РЕЖИМ СПИСКА ВСЕХ ТРЕНАЖЁРОВ -->
+            <section id="trainers-list-view">
+
+                <div class="lessons-header">
+
+                    <h1 class="section-title highlight-purple">
+                        ТРЕНАЖЁРЫ
+                    </h1>
+
+                    <!-- Поиск и сортировка -->
+                    <div class="lessons-controls">
+
+                        <div class="search-box">
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Введите..."
+                            >
+
+                            <span class="search-icon">
+                                <svg
+                                    width="30"
+                                    height="30"
+                                    viewBox="0 0 800 800"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <g clip-path="url(#clip0_564_2)">
+                                        <path
+                                            d="M597.133 492.823L794.389 693.032C794.389 693.032 818.718 730.789 774.033 773.265C729.349 815.741 695.091 794.876 695.091 794.876L492.77 597.349C441.741 629.123 382.822 645.923 322.721 645.836C144.48 645.836 0 500.921 0 322.918C0 144.568 144.827 0 322.721 0C500.962 0 645.441 144.916 645.441 322.918C645.531 382.959 628.795 441.821 597.133 492.823ZM99.1497 320.534C99.1497 443.739 199.143 544.092 322.572 544.092C445.702 544.092 545.994 443.988 545.994 320.534C545.994 197.328 445.95 96.9748 322.572 96.9748C199.441 96.9748 99.1497 197.03 99.1497 320.534Z"
+                                            fill-rule="evenodd"
+                                            clip-rule="evenodd"
+                                            fill="#e2e2e2"
+                                        />
+                                    </g>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="custom-select-wrapper">
+
+                            <div
+                                class="custom-select"
+                                id="sortSelectTrainers"
+                            >
+
+                                <div class="select-trigger">
+                                    <span>По популярности</span>
+                                    <i class="arrow"></i>
+                                </div>
+
+                                <div class="select-options">
+
+                                    <div class="option" data-value="popular">
+                                        По популярности
+                                    </div>
+
+                                    <div class="option" data-value="time">
+                                        По времени
+                                    </div>
+
+                                    <div class="option" data-value="name">
+                                        По названию
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Верхняя пагинация -->
+                    <div class="pagination" id="pagination-top">
+                        <span class="page-btn prev"><<</span>
+                        <span class="page-btn next">>></span>
+                    </div>
+
+                </div>
+
+                <!--
+                    ВАЖНО:
+                    trainers-grid должен быть непосредственно
+                    контейнером для карточек.
+                -->
+                <div class="trainers-grid" id="trainers-list"></div>
+
+                <div
+                    id="no-results"
+                    style="display: none; text-align: center; padding: 40px; font-size: 20px; color: var(--text-muted);"
+                >
+                    Тренажёры не найдены
+                </div>
+
+                <!-- Нижняя пагинация -->
+                <div
+                    class="pagination"
+                    id="pagination-bottom"
+                    style="margin-top: 40px; justify-content: flex-start;"
+                >
+                    <span class="page-btn prev"><<</span>
+                    <span class="page-btn next">>></span>
+                </div>
+
+            </section>
+
+
+            <!-- РЕЖИМ ПРОХОЖДЕНИЯ ОДНОГО ТРЕНАЖЁРА -->
+            <section id="trainer-detail" hidden>
+
+                <div class="single-trainer" id="trainer-container">
+
+                    <!-- Шапка тренажёра -->
+                    <div class="trainer-top-bar">
+
+                        <h1
+                            class="lesson-title-big highlight-purple-1"
+                            id="trainer-title"
+                        ></h1>
+
+                        <a
+                            href="./trainers.html"
+                            class="btn-back"
+                            style="background: var(--accent-purple);"
+                        >
+                            << К тренажёрам
+                        </a>
+
+                    </div>
+
+                    <!-- Описание и рекомендованный урок -->
+                    <div class="trainer-intro">
+
+                        <p
+                            class="trainer-text-desc"
+                            id="trainer-description"
+                        ></p>
+
+                        <div id="related-lesson"></div>
+
+                    </div>
+
+                    <!-- Вопросы -->
+                    <div
+                        class="questions-container"
+                        id="questions-container"
+                    >
+                        <!-- Вопросы добавляются через JavaScript -->
+                    </div>
+
+                    <!-- Кнопка отправки -->
+                    <div
+                        class="trainer-actions"
+                        id="trainer-actions"
+                    >
+                        <button class="btn-submit" id="submit-btn">
+                            ОТПРАВИТЬ ОТВЕТЫ
+                        </button>
+                    </div>
+
+                    <!-- Результат -->
+                    <div
+                        class="result-screen"
+                        id="result-screen"
+                        style="display: none;"
+                    >
+
+                        <div class="loader" id="loader">
+                            <div class="spinner"></div>
+                            <p>Анализируем ваши ответы...</p>
+                        </div>
+
+                        <div
+                            class="result-box"
+                            id="result-content"
+                            style="display: none;"
+                        >
+
+                            <div
+                                class="result-score"
+                                id="result-score"
+                            ></div>
+
+                            <p id="result-text"></p>
+
+                            <div
+                                class="result-errors"
+                                id="result-errors"
+                            ></div>
+
+                            <button
+                                class="btn-back"
+                                onclick="window.location.reload()"
+                                style="background: var(--accent-purple); margin-top: 30px;"
+                            >
+                                ПРОЙТИ ЕЩЕ РАЗ
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="./js/script.js" defer></script>
+    <script type="module" src="./js/main.js"></script>
+
+</body>
+</html>

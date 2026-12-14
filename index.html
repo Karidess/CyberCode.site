@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="home">
+    <canvas id="matrix-bg"></canvas>
+
+    <div id="header"></div>
+
+<main class="main-content">
+    <section class="hero-section">
+    <!-- Заголовок с подсветкой -->
+    <h1 class="hero-title">
+        <span class="highlight-purple">Обучаем</span> основам кибербезопасности<br>
+        и <span class="highlight-purple-1">тренируем</span> на реальных сценариях
+    </h1>
+
+    <!-- Блок со статистикой (плашки) -->
+    <div class="stats-container">
+        <!-- Плашка 1 -->
+        <div class="stat-card">
+            <div class="stat-number green">10</div>
+            <div class="stat-text">
+                <span class="bold">УРОКОВ</span><br>
+                на сайте
+            </div>
+        </div>
+
+        <!-- Плашка 2 -->
+        <div class="stat-card">
+            <div class="stat-number green">35</div>
+            <div class="stat-text">
+                <span class="bold">ЗАДАЧ</span><br>
+                в тренажёре
+            </div>
+        </div>
+
+        <!-- Плашка 3 -->
+        <div class="stat-card">
+            <div class="stat-number green">100+</div>
+            <div class="stat-text">
+                <span class="bold">спасённых</span><br>
+                ЮЗЕРОВ
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="stats-section">
+    
+    <!-- Левая часть: Заголовок и плашки -->
+    <h2 class="section-title highlight-purple">СТАТИСТИКА</h2>
+    <div class="flex">
+    <div class="stats-left">
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="info-percent green">99%</div>
+                <div class="info-text">мошенников играют на ваших эмоциях</div>
+            </div>
+            <div class="info-card">
+                <div class="info-percent green">80%</div>
+                <div class="info-text">людей называют код из СМС, даже когда их предупреждают</div>
+            </div>
+            <div class="info-card">
+                <div class="info-percent green">10%</div>
+                <div class="info-text">гарантий вернуть деньги, если вы перевели их «на безопасный счет»</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Правая часть: Огромная цифра -->
+    <div class="stats-right">
+        <div class="huge-percent">75%</div>
+        <p class="huge-text">
+            ПОЛЬЗОВАТЕЛЕЙ<br>
+            УЖЕ ВСТРЕЧАЛИСЬ<br>
+            С КИБЕРУГРОЗАМИ
+        </p>
+    </div>
+    </div>
+    <p class="bottom-text">И с каждым днём эти числа лишь растут!</p>
+</section>
+
+<section class="glass-panel">
+    <div class="lessons-section">
+        <h2 class="section-title highlight-purple mb-50">УРОКИ</h2>
+        
+        <div class="lessons-list" id="lessons-list">
+            <!-- kds -->
+        </div>
+
+        <p class="more-text">И ЕЩЁ БОЛЬШЕ <a href="/lessons.html" class="highlight-purple">ПО КЛИКУ</a></p>
+    </div>
+
+    <div class="trainers-section">
+        <h2 class="section-title highlight-purple mb-50">ТРЕНАЖЁРЫ</h2>
+        
+        <div class="trainers-grid" id="trainers-list"></div>
+
+        <p class="more-text">И ЕЩЁ БОЛЬШЕ <a href="/trainers.html" class="highlight-purple">ПО КЛИКУ</a></p>
+    </div>
+
+</section>
+</main>
+    <div id="footer"></div>
+    
+    <script type="module" src="./js/main.js"></script>
+    <script src="./js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Связь с нами</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="contact">
+    <canvas id="matrix-bg"></canvas>
+
+    <div id="header"></div>
+
+    <main class="main-content" style="padding-top: 140px;">
+
+        <div class="glass-panel contact-panel">
+
+            <div class="contact-header">
+                <h1 class="contact-title highlight-purple-1">СВЯЗЬ С НАМИ</h1>
+                <p class="contact-subtitle">
+                    Ответ придёт в течение суток на почту, которую вы указали в заявке.
+                </p>
+            </div>
+
+            <!-- Блок успеха (скрыт по умолчанию) -->
+            <div class="success-message" id="success-message" hidden>
+                <h2>Заявка отправлена!</h2>
+                <p>Мы свяжемся с вами в ближайшее время.</p>
+                <a href="contact.html" class="btn-back"
+                   style="background: var(--accent-purple); margin-top: 20px; display: inline-block; text-decoration: none;">
+                    Вернуться назад
+                </a>
+            </div>
+
+            <!-- Форма -->
+            <form action="#" method="POST" class="contact-form" id="contact-form" novalidate>
+
+                <div class="form-group">
+                    <label for="email">Почта</label>
+                    <input type="email" id="email" name="email" placeholder="Ответить Вам на..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="name" placeholder="К Вам обращаться как..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Вы хотите сказать что..." required></textarea>
+                </div>
+
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agree" name="agree" required>
+                    <label for="agree">Я согласен с условиями пользования сайта</label>
+                </div>
+
+                <div class="form-submit">
+                    <button type="submit" class="btn-submit-green">Отправить заявку</button>
+                </div>
+
+            </form>
+
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script type="module" src="./js/main.js"></script>
+    <script src="./js/script.js" defer></script>
+</body>
+</html>

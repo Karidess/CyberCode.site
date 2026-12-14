@@ -1,0 +1,239 @@
+/* --- Стили для структуры курса --- */
+.list-action {
+    padding-left: 0;
+    margin: 20px 0;
+    list-style-position: outside;
+    padding-left: 25px;
+}
+
+.list-action li {
+    padding-left: 30px;
+    margin-bottom: 15px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+
+
+
+/* --- Подсказки (Тултипы) ---1 */
+.tooltip-word {
+    border-bottom: 2px dashed var(--text-main);
+    cursor: help;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.tooltip-word:hover {
+    color: var(--accent-purple-light);
+    border-bottom: 2px dashed var(--accent-purple-light);
+}
+
+/* Сам блок подсказки (создается через CSS) */
+.tooltip-word::after {
+    content: attr(data-tooltip); /* Берем текст из HTML-атрибута */
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #151525;
+    color: var(--text-main);
+    padding: 10px 15px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    width: max-content;
+    max-width: 250px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--accent-purple);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 7;
+    pointer-events: none;
+    line-height: 1.4;
+}
+
+/* Треугольник у подсказки */
+.tooltip-word::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--accent-purple);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    margin-bottom: -2px;
+    z-index: 7;
+}
+
+/* Показываем подсказку при наведении */
+.tooltip-word:hover::after,
+.tooltip-word:hover::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+
+
+/* ============================================
+   ЭФФЕКТ "ПУЗЫРЬКИ В ТЕКСТЕ"
+   Цвет: #ff8e8e
+   ============================================ */
+
+.text-mesh.green { 
+    cursor: pointer;
+    
+}
+.text-mesh.green.added  {
+    background: 
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 30%),
+        radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.2) 0%, transparent 40%),
+        linear-gradient(135deg, var(--accent-purple-light) 0%, var(--accent-purple) 100%);
+         background-size: 200% 200%, 200% 200%, 100% 100%;
+    
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    
+    animation: liquidBubble 4s ease-in-out infinite;
+    
+    filter: drop-shadow(0px 0px 15px rgba(186, 133, 255, 0.5));
+    cursor: auto;
+}
+
+@keyframes popAndFly {
+    0% {
+        filter: drop-shadow(0 0 8px rgba(255, 95, 86, 0.5));
+    }
+    30% {
+        filter: drop-shadow(0 0 25px rgba(255, 95, 86, 1)); 
+        color: #fff;
+        -webkit-text-fill-color: #fff;
+    }
+    100% {
+        color: var(--accent-purple-light);
+    }
+}
+
+.text-mesh.animating {
+    animation: popAndFly 0.5s ease-out forwards !important;
+    pointer-events: none;
+}
+
+.red-note { color: var(--accent-green-light); }
+
+
+
+
+
+
+/* --- Интерактивный чек-лист --- */
+.interactive-checklist {
+    list-style: none;
+    padding-left: 0;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.interactive-checklist li {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+    padding: 15px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    color: var(--text-main);
+}
+
+/* Квадратик-чекбокс (рисуем через псевдоэлемент) */
+.interactive-checklist li::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--text-muted);
+    border-radius: 4px;
+    display: inline-block;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+/* Состояние при наведении */
+.interactive-checklist li:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--border-dark);
+}
+
+/* Состояние "выбрано" (добавляется через JS) */
+.interactive-checklist li.checked {
+    background: rgba(168, 85, 247, 0.1);
+    border-color: var(--accent-purple);
+    opacity: 0.7;
+}
+
+/* Меняем квадратик на галочку, когда выбрано */
+.interactive-checklist li.checked::before {
+    content: "✔";
+    background: var(--accent-purple);
+    border-color: var(--accent-purple);
+    color: white;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Зачеркиваем текст, если выбрано */
+.interactive-checklist li.checked {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+
+/* --- Пошаговые инструкции --- */
+.step-container {
+    background: rgba(168, 85, 247, 0.1);
+    border-left: 4px solid var(--accent-purple);
+    padding: 25px;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    margin-bottom: 30px;
+}
+
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.step-item strong {
+    color: var(--text-main);
+    font-size: 16px;
+}
+
+.step-item p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.step-arrow {
+    text-align: center;
+    color: var(--accent-purple);
+    font-size: 24px;
+    line-height: 1;
+    margin: 8px 0;
+}
+

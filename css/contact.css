@@ -1,0 +1,121 @@
+.contact-panel {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 50px;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.contact-title {
+    font-size: 36px;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.contact-subtitle {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--text-main);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    background: var(--lesson-item-bg);
+    border: 1px solid var(--lesson-item-border);
+    border-radius: var(--radius-sm);
+    padding: 15px;
+    color: var(--text-main);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: vertical;
+}
+
+.form-group input:focus,.form-group textarea:focus {
+    border-color: var(--accent-purple);
+}
+
+.form-group input::placeholder,.form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Чекбокс */
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.form-checkbox input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--accent-purple);
+}
+
+.form-checkbox label {
+    font-size: 16px;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.form-submit {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn-submit-green {
+    background: linear-gradient(var(--accent-green), var(--accent-green-light));
+    color: var(--text-main);
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit-green:hover {
+    background: var(--accent-green-light);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(57, 211, 83, 0.4);
+}
+
+.success-message {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.success-message h2 {
+    font-size: 32px;
+    color: var(--accent-green);
+    margin-bottom: 15px;
+}
+
+.success-message p {
+    font-size: 18px;
+    color: var(--text-muted);
+}

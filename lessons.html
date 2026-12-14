@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уроки</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body data-page="lessons">
+
+    <canvas id="matrix-bg"></canvas>
+
+    <!-- Шапка создаётся через JavaScript -->
+    <div id="header"></div>
+
+    <main class="main-content" style="padding-top: 140px;">
+
+        <div class="glass-panel" style="margin: 0 auto;">
+
+            <!-- РЕЖИМ СПИСКА ВСЕХ УРОКОВ -->
+            <section id="lessons-list-view">
+
+                <div class="lessons-header">
+
+                    <div class="lesson-top-bar">
+                        <h1 class="section-title highlight-purple">
+                            УРОКИ
+                        </h1>
+
+                        <button
+                            id="open-info-btn"
+                            class="btn-info-help"
+                            title="Как пользоваться уроками?"
+                        >
+                            ?
+                        </button>
+                    </div>
+
+                    <!-- Поиск и сортировка -->
+                    <div class="lessons-controls">
+
+                        <div class="search-box">
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Введите..."
+                            >
+
+                            <span class="search-icon">
+                                <svg
+                                    width="30"
+                                    height="30"
+                                    viewBox="0 0 800 800"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <g clip-path="url(#clip0_564_2)">
+                                        <path
+                                            d="M597.133 492.823L794.389 693.032C794.389 693.032 818.718 730.789 774.033 773.265C729.349 815.741 695.091 794.876 695.091 794.876L492.77 597.349C441.741 629.123 382.822 645.923 322.721 645.836C144.48 645.836 0 500.921 0 322.918C0 144.568 144.827 0 322.721 0C500.962 0 645.441 144.916 645.441 322.918C645.531 382.959 628.795 441.821 597.133 492.823ZM99.1497 320.534C99.1497 443.739 199.143 544.092 322.572 544.092C445.702 544.092 545.994 443.988 545.994 320.534C545.994 197.328 445.95 96.9748 322.572 96.9748C199.441 96.9748 99.1497 197.03 99.1497 320.534Z"
+                                            fill-rule="evenodd"
+                                            clip-rule="evenodd"
+                                            fill="#e2e2e2"
+                                        />
+                                    </g>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="custom-select-wrapper">
+                            <div class="custom-select" id="sortSelect">
+
+                                <div class="select-trigger">
+                                    <span>По порядку</span>
+                                    <i class="arrow"></i>
+                                </div>
+
+                                <div class="select-options">
+                                    <div class="option" data-value="order">
+                                        По порядку
+                                    </div>
+
+                                    <div class="option" data-value="time">
+                                        По времени
+                                    </div>
+
+                                    <div class="option" data-value="name">
+                                        По названию
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Верхняя пагинация -->
+                    <div class="pagination" id="pagination-top">
+                        <span class="page-btn prev">&lt;&lt;</span>
+                        <span class="page-btn next">&gt;&gt;</span>
+                    </div>
+
+                </div>
+
+                <!-- Сюда JavaScript добавит карточки уроков -->
+                <div class="lessons-list-page" id="lessons-list"></div>
+
+                <div
+                    id="no-results"
+                    style="display: none; text-align: center; padding: 40px; font-size: 20px; color: var(--text-muted);"
+                >
+                    Уроки не найдены
+                </div>
+
+                <!-- Нижняя пагинация -->
+                <div
+                    class="pagination"
+                    id="pagination-bottom"
+                    style="margin-top: 40px; justify-content: flex-start;"
+                >
+                    <span class="page-btn prev">&lt;&lt;</span>
+                    <span class="page-btn next">&gt;&gt;</span>
+                </div>
+
+            </section>
+
+
+            <!-- РЕЖИМ ПРОСМОТРА ОДНОГО УРОКА -->
+            <section id="lesson-detail" hidden></section>
+
+        </div>
+
+        <!-- Модальное окно с инструкцией -->
+        <div class="modal-overlay" id="info-modal">
+
+            <div class="modal-content">
+
+                <button class="modal-close" id="close-info-btn">
+                    &times;
+                </button>
+
+                <h2 class="modal-title">
+                    Как пользоваться уроками?
+                </h2>
+
+                <div class="modal-body">
+
+                    <p>
+                        Курс состоит из трех этапов, которые помогут вам
+                        легко усвоить материал:
+                    </p>
+
+                    <ul class="course-structure">
+                        <li>
+                            <strong>Теория.</strong>
+                            Просто и понятно объясняем суть угрозы
+                            без лишней воды.
+                        </li>
+
+                        <li>
+                            <strong>Интерактив.</strong>
+                            В тексте есть
+                            <span class="red">выделенные слова</span>.
+                            Нажимайте на них — они автоматически добавятся
+                            в ваш личный конспект внизу страницы.
+                        </li>
+
+                        <li>
+                            <strong>Практика.</strong>
+                            В конце каждого урока вас ждет тренажер
+                            с реальными сценариями.
+                        </li>
+                    </ul>
+
+                    <p>
+                        Если вам встретится непонятный «айтишный» термин,
+                        наведите на него курсор или нажмите на слово —
+                        появится подсказка с объяснением.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Подвал создаётся через JavaScript -->
+    <div id="footer"></div>
+
+    <script src="./js/script.js" defer></script>
+    <script type="module" src="./js/main.js"></script>
+
+</body>
+</html>
