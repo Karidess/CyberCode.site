@@ -1,9 +1,3 @@
-// Внешний сервис или ваш API. Примеры:
-//   Formspree:  https://formspree.io/f/XXXXXXX
-//   Getform:    https://getform.io/f/XXXXXXX
-//   Свой API:   https://api.example.com/contact
-// Если пока ничего нет — оставьте пустую строку, и форма покажет "успех"
-// локально (полезно на этапе вёрстки).
 const CONTACT_ENDPOINT = '';
 
 export function initContactPage() {
