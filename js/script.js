@@ -70,68 +70,101 @@ window.addEventListener('resize', () => {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 });
+const freeScroll = matchMedia(
+    '(max-width: 1024px), (any-pointer: coarse), (hover: none), (prefers-reduced-motion: reduce)'
+);
 
-let isScrolling = false;
+const stats = document.querySelector('.stats-section');
+const panel = document.querySelector('.glass-panel');
 
-const heroSection = document.querySelector('.hero-section');
-const statsSection = document.querySelector('.stats-section');
-const glassPanel = document.querySelector('.glass-panel');
+if (stats && panel) {
+    const title = stats.querySelector('.section-title');
+    const end = stats.querySelector('.bottom-text');
 
-if (heroSection && statsSection && glassPanel) {
-    
-    window.addEventListener('wheel', (e) => {
-        // Если идет анимация — не мешаем
-        if (isScrolling) return;
+    const topOf = el =>
+        scrollY + el.getBoundingClientRect().top;
 
-        const scrollY = window.scrollY;
-        const heroTop = heroSection.offsetTop;
-        const statsTop = statsSection.offsetTop;
-        const glassTop = glassPanel.offsetTop;
+    let lockedUntil = 0;
 
-        const direction = e.deltaY > 0 ? 1 : -1;
-        let targetElement = null;
+    window.addEventListener('wheel', e => {
 
-        // ВНИЗ
-        if (direction === 1) {
-            // Если мы в самом начале (на Hero) -> кидаем на Статистику
-            if (scrollY < heroTop + 50) {
-                targetElement = statsSection;
-            }
-            // Если мы на Статистике -> кидаем на Панель
-            else if (scrollY >= statsTop - 100 && scrollY < statsTop + 100) {
-                targetElement = glassPanel;
-            }
-        }
-        
-        // ВВЕРХ
-        else if (direction === -1) {
-            // Если мы в самом верху панели -> кидаем на Статистику
-            if (scrollY <= glassTop + 50 && scrollY > statsTop) {
-                targetElement = statsSection;
-            }
-            // Если мы на Статистике -> кидаем на Hero
-            else if (scrollY <= statsTop + 50 && scrollY > 0) {
-                targetElement = heroSection;
-            }
-        }
+        if (
+            freeScroll.matches ||
+            e.ctrlKey ||
+            e.shiftKey ||
+            !e.cancelable ||
+            Math.abs(e.deltaY) <= Math.abs(e.deltaX)
+        ) return;
 
-        if (targetElement) {
+        const now = e.timeStamp;
+
+        if (now < lockedUntil) {
             e.preventDefault();
-            isScrolling = true;
-            
-            window.scrollTo({
-                top: targetElement.offsetTop - 100, // Отступ для хедера
-                behavior: 'smooth'
-            });
 
-            // Блокируем на 500мс, чтобы не пролетало два блока
-            setTimeout(() => {
-                isScrolling = false;
-            }, 500);
+            lockedUntil = Math.max(
+                lockedUntil,
+                now + 120
+            );
+
+            return;
         }
+
+        const header = document.querySelector('.site-header');
+
+        const gap =
+            (header?.getBoundingClientRect().bottom || 0) + 12;
+
+        const start = Math.min(
+            topOf(stats),
+            topOf(title) - gap
+        );
+
+        const finish =
+            topOf(end) + end.offsetHeight - innerHeight + 8;
+
+        const stops = [0, start];
+
+        // Для невысоких экранов
+        if (finish > start + 8) {
+            stops.push(finish);
+        }
+
+        stops.push(topOf(panel) - gap);
+
+        const dir = Math.sign(e.deltaY);
+
+        if (dir < 0) stops.reverse();
+
+        const next = stops.find(
+            y => (y - scrollY) * dir > 3
+        );
+
+        if (next === undefined) return;
+
+        const unit = e.deltaMode === 1
+            ? 16
+            : e.deltaMode === 2
+                ? innerHeight
+                : 1;
+
+        const aligned = stops.some(
+            y => Math.abs(y - scrollY) <= 3
+        );
+
+        if (
+            !aligned &&
+            Math.abs(next - scrollY) >
+            Math.abs(e.deltaY) * unit
+        ) return;
+
+        e.preventDefault();
+
+        lockedUntil = now + 650;
+
+        window.scrollTo({
+            top: next,
+            behavior: 'smooth'
+        });
 
     }, { passive: false });
 }
-
-
-

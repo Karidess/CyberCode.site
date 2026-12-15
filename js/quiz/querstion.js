@@ -284,6 +284,155 @@ export class MatchQuestion extends Question {
 
         let draggedReplica = null;
 
+        const board = block.querySelector('.match-container');
+
+for (const card of replicas) {
+    const grip = document.createElement('span');
+    grip.className = 'match-grip';
+    card.prepend(grip);
+
+    grip.onpointerdown = e => {
+        if (!e.isPrimary || e.pointerType === 'mouse') return;
+
+        e.preventDefault();
+        grip.setPointerCapture(e.pointerId);
+
+        card.draggable = false;
+        card.classList.add('is-moving');
+
+        const copy = document.createElement('div');
+        copy.className = 'match-preview';
+        copy.textContent = card.textContent.trim();
+        document.body.append(copy);
+
+        const header = document.querySelector('.site-header');
+        const nav = document.querySelector('.mobile-nav');
+
+        let x = e.clientX;
+        let y = e.clientY;
+        let zone;
+        let frame;
+
+        // Определяем категорию под пальцем
+        function target() {
+            const hit = document.elementFromPoint(x, y);
+
+            if (!board.contains(hit)) return null;
+
+            return hit.closest('.match-replicas')
+                ? replicasList
+                : hit.closest('.target-item')
+                    ?.querySelector('.drop-zone');
+        }
+
+        let last = performance.now();
+
+        function draw(now) {
+            const step = Math.min(20, (now - last) * .46);
+            last = now;
+
+            const top =
+                header?.getBoundingClientRect().bottom || 0;
+
+            const bottom =
+                nav?.getBoundingClientRect().top || innerHeight;
+
+            const rect = board.getBoundingClientRect();
+
+            // Автопрокрутка у краёв экрана
+            if (y < top + 44 && rect.top < top + 44) {
+                window.scrollBy({
+                    top: -step,
+                    behavior: 'instant'
+                });
+            } else if (
+                y > bottom - 44 &&
+                rect.bottom > bottom - 64
+            ) {
+                window.scrollBy({
+                    top: step,
+                    behavior: 'instant'
+                });
+            }
+
+            // Положение копии карточки
+            const w = copy.offsetWidth;
+
+            copy.style.left = Math.max(
+                8,
+                Math.min(x - w / 2, innerWidth - w - 8)
+            ) + 'px';
+
+            const h = copy.offsetHeight + 14;
+
+            copy.style.top = (
+                y + h < bottom
+                    ? y + 14
+                    : Math.max(4, y - h)
+            ) + 'px';
+
+            // Подсветка категории
+            const next = target();
+
+            if (zone !== next) {
+                zone?.classList.remove('drag-over');
+                zone = next;
+                zone?.classList.add('drag-over');
+            }
+
+            frame = requestAnimationFrame(draw);
+        }
+
+        grip.onpointermove = ev => {
+            if (ev.pointerId !== e.pointerId) return;
+
+            x = ev.clientX;
+            y = ev.clientY;
+        };
+
+        // Завершение или отмена перетаскивания
+        grip.onpointerup =
+        grip.onpointercancel =
+        grip.onlostpointercapture = ev => {
+            if (ev.pointerId !== e.pointerId) return;
+
+            cancelAnimationFrame(frame);
+
+            grip.onpointermove = grip.onpointerup = null;
+
+            grip.onpointercancel =
+            grip.onlostpointercapture = null;
+
+            copy.remove();
+
+            card.draggable = true;
+            card.classList.remove('is-moving');
+            zone?.classList.remove('drag-over');
+
+            if (ev.type !== 'pointerup') return;
+
+            x = ev.clientX;
+            y = ev.clientY;
+
+            const dest = target();
+
+            if (!dest || dest === card.parentElement) return;
+
+            // Возвращаем предыдущий ответ в список
+            if (
+                dest !== replicasList &&
+                dest.firstElementChild
+            ) {
+                replicasList.append(dest.firstElementChild);
+            }
+
+            dest.append(card);
+        };
+
+        draw(last);
+    };
+}
+
         // Начало перетаскивания
         replicas.forEach(replica => {
             replica.addEventListener('dragstart', event => {

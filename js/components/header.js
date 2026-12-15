@@ -54,12 +54,17 @@ export function createHeader(activePage = '') {
 
             <a href="./trainers.html"
                class="mobile-nav-link ${activePage === 'trainers' ? 'active' : ''}">
-                <svg viewBox="0 0 24 24">
-                    <path d="M6 12h4"/>
-                    <path d="M8 10v4"/>
-                    <path d="M15 13h.01"/>
-                    <path d="M18 10h.01"/>
-                    <path d="M6 6h12a4 4 0 0 1 4 4l1 7a2.5 2.5 0 0 1-4 2l-4-4H9l-4 4a2.5 2.5 0 0 1-4-2l1-7a4 4 0 0 1 4-4z"/>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                    <path d="M8 5h8c3 0 4.4 2.4 5 5.5l1 5.7c.5 3.2-2.5 4.5-4.6 2.3L15 16H9l-2.4 2.5c-2.1 2.2-5.1.9-4.6-2.3l1-5.7C3.6 7.4 5 5 8 5Z"/>
+
+                    <path d="M5.5 10.7h4.2M7.6 8.6v4.2"/>
+
+                    <g fill="currentColor" stroke="none">
+                        <circle cx="14.8" cy="12" r="1.3"/>
+                        <circle cx="17.5" cy="9.3" r="1.3"/>
+                    </g>
+
                 </svg>
                 <span>Тренажёр</span>
             </a>

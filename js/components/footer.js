@@ -3,7 +3,6 @@ export function createFooter() {
         <footer class="site-footer">
                 <div class="footer-container">
                     
-                    <!-- Колонка 1: Сайт -->
                     <div class="footer-col">
                         <h3 class="footer-title">Сайт</h3>
                         <ul class="footer-links">
@@ -13,8 +12,7 @@ export function createFooter() {
                             <li><a href="/contact.html">Связь с нами</a></li>
                         </ul>
                     </div>
-
-                    <!-- Колонка 2: Поддержка -->
+                    
                     <div class="footer-col">
                         <h3 class="footer-title">Поддержка</h3>
                         <ul class="footer-links">
@@ -24,8 +22,6 @@ export function createFooter() {
                             <li><a href="#">Телеграм бот</a></li>
                         </ul>
                     </div>
-
-                    <!-- Колонка 3: Копирайт -->
                     <div class="footer-col footer-right">
                         <p class="footer-note">С заботой<br>о безопасности!</p>
                         <p class="footer-copy">CyberCode, 2026</p>

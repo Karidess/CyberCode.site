@@ -87,7 +87,7 @@ export class Quiz {
         );
 
         firstUnanswered.scrollIntoView({
-            behavior: 'smooth',
+            behavior: 'auto',
             block: 'center'
         });
 
@@ -196,6 +196,19 @@ showResult(correct, total, errors) {
         if (isSuccess) {
             this.createConfetti(resultContent);
         }
+
+        const header = document.querySelector('.site-header');
+
+        const offset =
+            (header?.getBoundingClientRect().bottom || 0) + 12;
+
+        window.scrollTo({
+            top: scrollY
+                + resultContent.getBoundingClientRect().top
+                - offset,
+
+            behavior: 'auto'
+        });
     }, 1000);
 }
 

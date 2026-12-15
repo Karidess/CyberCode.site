@@ -87,7 +87,7 @@
 }
 
 .btn-submit-green {
-    background: linear-gradient(var(--accent-green), var(--accent-green-light));
+    background: linear-gradient(var(--accent-purple), var(--accent-purple-light));
     color: var(--text-main);
     border: none;
     padding: 15px 40px;

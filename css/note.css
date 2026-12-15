@@ -35,20 +35,6 @@
 #notes-list li > * { flex-grow: 1; }
 #notes-list li .note-text { flex-grow: 1; text-align: start; }
 
-/* Кнопка открытия (свернутое состояние) */
-.notes-toggle-btn {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: var(--accent-purple);
-    color: white;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.5);
-    transition: transform 0.3s;
-    display: block; /* Скрыта, пока панель открыта */
-}
 
 /* Само окно конспекта */
 .notes-window {
@@ -193,17 +179,17 @@
     align-items: flex-end;
 }
 
-/* Кнопка открытия (круглая) */
 .notes-toggle-btn {
     width: 60px;
     height: 60px;
-    border-radius: 50%;
-    background: var(--bg-main);
+    border-radius: 30%;
+    background: rgba(11, 8, 26, 0.94);
     color: white;
     border: none;
     font-size: 24px;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.5);
+    border: 2px solid var(--border-dark);
+
     transition: transform 0.3s;
     
     /* По умолчанию скрыта, JS включит её при необходимости */
