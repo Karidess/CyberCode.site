@@ -6,10 +6,10 @@ export function createFooter() {
                     <div class="footer-col">
                         <h3 class="footer-title">Сайт</h3>
                         <ul class="footer-links">
-                            <li><a href="/index.html">О нас</a></li>
-                            <li><a href="/lessons.html">Уроки</a></li>
-                            <li><a href="/trainers.html">Тренажёры</a></li>
-                            <li><a href="/contact.html">Связь с нами</a></li>
+                            <li><a href="./index.html">О нас</a></li>
+                            <li><a href="./lessons.html">Уроки</a></li>
+                            <li><a href="./trainers.html">Тренажёры</a></li>
+                            <li><a href="./contact.html">Связь с нами</a></li>
                         </ul>
                     </div>
                     
