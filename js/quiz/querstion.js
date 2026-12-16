@@ -43,7 +43,7 @@ export class Question {
 
 
                 <h3 class="question-text">
-                    ${index + 1}. ${escapeHTML(this.question)}
+                    ${index + 1}. ${this.question}
                 </h3>
 
                 ${this.renderContent(index)}
