@@ -88,3 +88,15 @@ html { scroll-behavior: smooth;}
     z-index: -1;
     opacity: 0.5;
 }
+
+
+.eye-icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 5px;
+    stroke: var(--text-muted);
+    align-self: center;
+    margin: auto;
+    justify-self: center;
+}

@@ -253,7 +253,12 @@
 
 .trainer-info { padding: 20px; }
 .trainer-name { font-size: 20px; font-weight: 700; display: inline-block; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; }
-.trainer-time { float: right; font-size: 13px; color: var(--text-muted); background: rgba(255, 255, 255, 0.05); padding: 4px 10px; border-radius: 10px; }
+.trainer-time { float: right; font-size: 13px; color: var(--text-muted); background: rgba(255, 255, 255, 0.05); padding: 4px 10px; border-radius: 10px; 
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
 .trainer-desc { 
     font-size: 18px; 
     color: var(--text-main); 
@@ -308,17 +313,11 @@
     cursor: default;
 }
 
-/* ==========================================
-   DRAG & DROP — ДОПОЛНИТЕЛЬНОЕ ОФОРМЛЕНИЕ
-========================================== */
-
-/* Реплика во время перетаскивания */
 .replica-item:active {
     opacity: 0.7;
     cursor: grabbing;
 }
 
-/* Зона, над которой находится перетаскиваемая реплика */
 .drop-zone.drag-over {
     background: rgba(168, 85, 247, 0.2);
     border-color: var(--accent-purple-light);
@@ -340,10 +339,6 @@
 .target-item.incorrect {
     border-color: #ff5f56;
 }
-
-/* ==========================================
-   BUILDER — СОСТОЯНИЯ ВАРИАНТОВ
-========================================== */
 
 .builder-btn {
     width: 100%;
@@ -570,4 +565,12 @@
     color: var(--text-main-2);
     font-weight: 600;
     text-align: center;
+}
+
+.trainer-time .eye-icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+    margin: 0;
+    flex-shrink: 0;
 }
