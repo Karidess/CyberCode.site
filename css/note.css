@@ -58,7 +58,7 @@
     display: none;
 }
 .floating-notes.collapsed .notes-toggle-btn {
-    display: block;
+    display: flex;
 }
 
 /* Шапка окна (за нее таскаем) */
@@ -191,9 +191,30 @@
     border: 2px solid var(--border-dark);
 
     transition: transform 0.3s;
-    
-    /* По умолчанию скрыта, JS включит её при необходимости */
-    display: block; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.notes-toggle-btn img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+}
+
+.mini-btn img {
+    width: 32px;
+    height: 32px;
+}
+
+.mini-btn {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
 }
 
 .notes-toggle-btn:hover {

@@ -30,13 +30,9 @@ export function initLessonNotes(lessonId, contentRoot) {
     wrapper.dataset.lessonId = lessonId;
 
     wrapper.innerHTML = `
-        <button
-            class="notes-toggle-btn"
-            id="notes-toggle-btn"
-        >
-            📝
+        <button class="notes-toggle-btn" id="notes-toggle-btn">
+            <img src="./assets/images/conspect.svg" alt="Конспект">
         </button>
-
         <div class="notes-window" id="sidebar-container">
 
             <div
@@ -46,7 +42,7 @@ export function initLessonNotes(lessonId, contentRoot) {
 
                 <div class="notes-top">
 
-                    <span>📝 Конспект</span>
+                    <span class="mini-btn"><img src="./assets/images/conspect.svg" alt="Конспект">Конспект</span>
 
                     <button
                         class="notes-icon-btn"
@@ -243,7 +239,7 @@ export function initLessonNotes(lessonId, contentRoot) {
             toggleBtn.style.display = 'none';
         } else {
             windowEl.style.display = 'none';
-            toggleBtn.style.display = 'block';
+            toggleBtn.style.display = 'flex';
         }
     }
 

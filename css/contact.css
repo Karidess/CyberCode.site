@@ -95,13 +95,13 @@
     font-weight: 700;
     border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: 0.5s;
 }
 
 .btn-submit-green:hover {
-    background: var(--accent-green-light);
+    background: linear-gradient(var(--accent-purple-light), var(--accent-purple-light));
     transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(57, 211, 83, 0.4);
+    box-shadow: 0 5px 20px rgba(98, 57, 211, 0.4);
 }
 
 .success-message {
